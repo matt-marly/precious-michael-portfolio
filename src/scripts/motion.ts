@@ -1,0 +1,88 @@
+// All the movement on the site. Nothing here is needed to read a page: with motion off, or no scripts, everything shows.
+const root = document.documentElement;
+const all = <T extends HTMLElement>(s: string, from: ParentNode = document) => [...from.querySelectorAll<T>(s)];
+const clamp = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));
+const seen = (els: HTMLElement[], run: (e: HTMLElement, order: number) => void, opts: IntersectionObserverInit) => {
+  const io = new IntersectionObserver((list) => list.filter((e) => e.isIntersecting).forEach((e, i) => { io.unobserve(e.target); run(e.target as HTMLElement, i); }), opts);
+  els.forEach((e) => io.observe(e));
+};
+(window as any).moving = true;
+const bar = document.querySelector<HTMLElement>('.bar')!;
+const nav = document.getElementById('nav')!;
+const move = root.classList.contains('move');
+
+if (move) {
+  // Pictures: a solid block first, then slats that shrink away from the top down.
+  seen(all('.strips'), (el) => {
+    const n = Math.round(clamp(el.clientHeight / 36, 7, 18)), slats = document.createElement('span');
+    slats.className = 'slats'; slats.setAttribute('aria-hidden', 'true');
+    slats.innerHTML = Array.from({ length: n }, (_, i) => `<i style="top:${(i * 100) / n}%;height:calc(${100 / n}% + 1px);--i:${i}"></i>`).join('');
+    el.append(slats); el.classList.add('on');
+    setTimeout(() => slats.remove(), 1500 + n * 40);
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+
+  // Folders open, bars grow and the dial turns once a good part of them is on screen.
+  seen(all('.io'), (el) => el.classList.add('on'), { threshold: 0.32 });
+
+  // Words rise into place, one after the other. Whatever is already on screen stays put.
+  const words = all('.head>*,.duo .stick>*,.rows>li,.meet>div:last-child>*,.story>div>*,.cert>div>*,.tools>div,.six>li,.expect>div,.hours>div:first-child>*,.ways .stick>*,.ways article,.faq>h2,.faq>p,.faq details,.close>div>*,.project section,.project div>h2,.cols4>div,.grid article>p')
+    .filter((e) => !e.offsetParent || e.getBoundingClientRect().top > innerHeight * 0.96);
+  words.forEach((e) => e.classList.add('rise'));
+  seen(words, (e, i) => { e.style.setProperty('--d', `${i * 80}ms`); e.classList.add('on'); setTimeout(() => e.classList.remove('rise', 'on'), 1400 + i * 80); }, { rootMargin: '0px 0px -7% 0px' });
+}
+
+// The opening stays where it is while the next section slides over it.
+const pins = all('.pin');
+const wide = matchMedia('(min-width: 1000px) and (min-height: 720px)');
+const measure = () => pins.forEach((p) => p.offsetHeight && p.style.setProperty('--pin', `${Math.min(bar.offsetHeight, innerHeight - p.offsetHeight)}px`));
+new ResizeObserver(measure).observe(root); pins.forEach((p) => new ResizeObserver(measure).observe(p)); measure();
+
+let last = scrollY, under = false, queued = false;
+const frame = () => {
+  queued = false;
+  const y = scrollY, open = nav.classList.contains('open');
+  const band = move && pins.find((p) => p.offsetHeight)?.nextElementSibling;
+  const gap = band ? band.getBoundingClientRect().top - 48 : -1;
+  if (gap > bar.offsetHeight) { under = true; bar.classList.remove('away', 'still'); }
+  else if (under && gap <= 0) { under = false; bar.classList.add('away', 'still'); }
+  bar.classList.toggle('below', under && !open);
+  if (Math.abs(y - last) > 6) {
+    if (!under) { bar.classList.toggle('away', y > last && y > 200 && !open); if (y < last) bar.classList.remove('still'); }
+    last = y;
+  }
+  if (!move) return;
+  // Steps: the line follows the scroll and lights each step as it reaches the dot.
+  for (const path of all('.path')) {
+    const r = path.getBoundingClientRect();
+    if (!r.height || r.bottom < -100 || r.top > innerHeight + 100) continue;
+    const way = path.querySelector<HTMLElement>('.way')!, steps = [...way.children] as HTMLElement[];
+    if (wide.matches) {
+      const p = clamp(-r.top / ((r.height - innerHeight) * 0.94)), long = way.scrollWidth, over = long - way.parentElement!.clientWidth + parseFloat(getComputedStyle(way.parentElement!).paddingLeft) * 2;
+      way.style.setProperty('--p', p.toFixed(4)); way.style.setProperty('--x', `${(-over * clamp((p - 0.1) / 0.8)).toFixed(1)}px`);
+      steps.forEach((s) => s.classList.toggle('lit', p * long >= s.offsetLeft + s.offsetWidth / 2 - 3));
+    } else {
+      const w = way.getBoundingClientRect(), head = innerHeight * 0.66 - w.top;
+      way.style.setProperty('--p', clamp(head / w.height).toFixed(4)); way.style.removeProperty('--x');
+      steps.forEach((s) => s.classList.toggle('lit', s.getBoundingClientRect().top + 14 <= innerHeight * 0.66));
+    }
+  }
+};
+const ask = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('hashchange', () => setTimeout(frame, 60)); frame();
+
+// Pictures open larger over the page. Without scripts the link simply opens the picture.
+const look = document.createElement('dialog');
+look.className = 'look'; look.setAttribute('aria-label', 'Picture');
+look.innerHTML = '<button type="button">Close</button><div tabindex="0"><img alt=""></div>';
+look.addEventListener('click', () => look.close());
+document.body.append(look);
+document.addEventListener('click', (e) => {
+  const a = (e.target as Element).closest?.('a.zoom') as HTMLAnchorElement | null;
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const to = look.querySelector('img')!;
+  to.src = a.href; to.alt = a.querySelector('img')?.alt ?? '';
+  to.classList.remove('wide');
+  to.onload = () => to.classList.toggle('wide', to.naturalWidth > to.naturalHeight * 1.2);
+  look.showModal();
+});

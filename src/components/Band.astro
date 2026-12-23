@@ -1,0 +1,9 @@
+---
+// A full-width band whose top left and bottom right corners step like a folder tab.
+interface Props { tone: 'taupe' | 'dark' }
+---
+<section class={`band ${Astro.props.tone}`}>
+  <svg class="tab a" viewBox="0 0 236 48" width="236" height="48" aria-hidden="true"><path d="M0 0H142C190 0 186 48 236 48H0Z" /></svg>
+  <slot />
+  <svg class="tab b" viewBox="0 0 236 48" width="236" height="48" aria-hidden="true"><path d="M236 48H94C46 48 50 0 0 0H236Z" /></svg>
+</section>

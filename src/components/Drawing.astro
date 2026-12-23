@@ -1,0 +1,17 @@
+---
+interface Props { slug: string; label: string }
+const { slug, label } = Astro.props;
+// Monday to Sunday: [start hour, length, kind]
+const week: [number, number, string][][] = [
+  [[8, 1, 'pe'], [10, 1, 'pr'], [11, 1.5, 'me'], [14, 3, 'fo']], [[9, 3, 'fo'], [13, 1, 'pr'], [14, 1, 'me']],
+  [[8, 1, 'pe'], [10, 1, 'pr'], [11, 1, 'me'], [13, 4, 'fo']], [[9, 4, 'fo'], [14, 1, 'pr'], [15, 1.5, 'me']],
+  [[8, 1, 'pe'], [10, 1, 'pr'], [11, 2, 'me'], [14, 2, 'fo']], [[9, 1, 'pr'], [10, 2, 'me'], [13, 2, 'fo'], [16, 2, 'pe']], [],
+];
+---
+<div class={`draw ${slug}`} role="img" aria-label={label}>
+  {slug === 'email-management' && <div class="cols four">{[['Respond', 3], ['Delegate', 2], ['File', 4], ['Archive', 5]].map(([n, c], i) => <div><b>{n}</b>{Array.from({ length: +c }, () => <i class={i === 0 ? 'hot' : ''}><s></s></i>)}</div>)}</div>}
+  {slug === 'customer-support' && <div class="route"><b class="src">New ticket</b><span class="wire"></span><div class="stack"><b>Technical Support</b><b>Sales Support</b><b>Billing and Payments</b></div><p class="hot">Urgent cases alert the admin, with a reply target of 30 minutes</p></div>}
+  {slug === 'ai-screening' && <div class="score">{[['High', 'Invite to interview', 88], ['Medium', 'Considered', 60], ['Low', 'Rejection', 22]].map(([n, m, w], i) => <div><b>{n}</b><i><u class={i === 0 ? 'hot' : ''} style={`width:${w}%`}></u></i><span>{m}</span></div>)}</div>}
+  {slug === 'project-management' && <div class="feed"><div class="cols two">{['Admissions', 'Recruitment', 'Procurement', 'Academic preparation'].map((n) => <b>{n}</b>)}</div><span class="wire"></span><div class="dash"><b>One dashboard</b><i style="height:40%"></i><i style="height:65%"></i><i style="height:52%"></i><i class="hot" style="height:88%"></i></div></div>}
+  {slug === 'calendar-booking' && <div><div class="week">{week.map((d, i) => <div class={d.length ? '' : 'shut'}><b>{'Mon Tue Wed Thu Fri Sat Sun'.split(' ')[i]}</b><span>{d.map(([s, l, k]) => <i class={k} style={`top:${(s - 8) * 10}%;height:${l * 10 - 1}%`}></i>)}</span></div>)}</div><p class="key"><span class="me">Meetings</span><span class="fo">Focus and production</span><span class="pr">Preparation</span><span class="pe">Personal</span></p></div>}
+</div>

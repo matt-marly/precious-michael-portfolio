@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Desk from '../components/Desk.astro';
+import Icon from '../components/Icon.astro';
+import Ways from '../components/Ways.astro';
+import { expect, services, steps } from '../data/site';
+import { projects } from '../data/projects';
+---
+<Base title="Services, Precious Michael" description="Seven services, three ways to work together and six simple steps to start.">
+  <section class="wrap duo top">
+    <div class="stick"><p class="label under">Services</p><h1><em>What I do</em> Executive support that keeps your business running smoothly.</h1><Desk /></div>
+    <ol class="rows full">{services.map((s) => { const w = projects.find((p) => p.slug === s.work); return (
+      <li><h2>{s.name}</h2><ul>{s.items.map((i) => <li>{i}</li>)}</ul>{w && <a class="go" href={`/work/${w.slug}/`}>See an example: {w.area.toLowerCase().replace('ai ', 'AI ')} <Icon name="out" /></a>}</li>); })}</ol>
+  </section>
+  <Ways />
+  <section class="wrap gap" id="start"><div class="head"><div><p class="label under">How it starts</p><h2>Six steps, and you always know the next one.</h2></div><p class="lead">Organised support, without the chasing.</p></div>
+    <ol class="six">{steps.map((s) => <li><h3>{s.name}</h3><p>{s.text}</p></li>)}</ol></section>
+  <section class="wrap gap"><div class="head"><div><p class="label under">What you can expect</p><h2>The same care, every week.</h2></div></div><dl class="expect">{expect.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></section>
+</Base>

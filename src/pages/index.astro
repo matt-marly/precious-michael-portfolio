@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Band from '../components/Band.astro';
+import Desk from '../components/Desk.astro';
+import Drawing from '../components/Drawing.astro';
+import Folder from '../components/Folder.astro';
+import Faq from '../components/Faq.astro';
+import Hours from '../components/Hours.astro';
+import Icon from '../components/Icon.astro';
+import Scene from '../components/Scene.astro';
+import Shot from '../components/Shot.astro';
+import Signature from '../components/Signature.astro';
+import Ways from '../components/Ways.astro';
+import { certificate, links, services, steps } from '../data/site';
+import { projects } from '../data/projects';
+const say = [['Your', 'time', 'back.', 'Your', 'business,'], ['beautifully', 'organised.']];
+---
+<Base title="Precious Michael, executive virtual assistant" description="Executive virtual assistant in Kaduna, Nigeria, working remotely. Inbox, calendar, operations and automation, handled.">
+  <div class="over">
+  <div class="pin">
+  <section class="hero wrap">
+    <div>
+      <p class="label dotted">Executive virtual assistant</p>
+      <h1>{say[0].map((w, i) => <><span style={`--i:${i}`}>{w}</span>{' '}</>)}<em>{say[1].map((w, i) => <><span style={`--i:${i + 5}`}>{w}</span>{' '}</>)}</em></h1>
+      <p class="lead">I help executives, entrepreneurs and business owners stay organised, manage priorities and operate efficiently.</p>
+      <p class="row"><a class="btn" href="/work/">View my work <Icon name="out" /></a><a class="btn line" href="/about/">About me</a></p>
+    </div>
+    <div class="face">
+      <Shot kind="photo" file="portrait-home" caption="Portrait, cropped closer" alt="Precious Michael" eager />
+      <aside><p class="label dotted go-dot">Available</p><h2>Happy to start with a small trial task</h2><ul><li><Icon name="globe" />Remote, from Kaduna, Nigeria</li><li><Icon name="clock" />Monday to Saturday,<br />9am to 6pm WAT</li><li><Icon name="chat" /><a href={links.whatsapp}>Message me on WhatsApp</a></li></ul><Signature /></aside>
+    </div>
+  </section>
+  <section class="strip wrap"><p class="label">Tools behind the work</p><ul>{['Gmail', 'Freshdesk', 'Airtable', 'Monday.com', 'PickTime', 'Google Calendar'].map((t) => <li>{t}</li>)}</ul></section>
+  </div>
+  <Band tone="taupe">
+    <div class="wrap">
+      <div class="head"><div><p class="label ruled">Work</p><h2>Systems that keep a busy week in order</h2></div><p class="lead">Five sample projects. Open one to see the problem, the work and the result.</p></div>
+      <div class="deck">
+        {projects.map((p, i) => (
+          <Folder wide class="card" tab={p.area} at={i} tone={i % 2 ? 'night' : 'light'} prints={p.prints.map((f) => ({ file: f, alt: p.shots.find((x) => x.file === f)?.caption ?? '' }))}>
+            <Drawing slot="sheet" slug={p.slug} label={p.drawing} />
+            <h3><a href={`/work/${p.slug}/`}>{p.title}</a></h3>{p.client && <p class="who">For {p.client}</p>}<p class="lead">{p.card}</p><p class="made">Sample project, made with {p.tool}</p><p class="go" aria-hidden="true">View project <Icon name="out" /></p>
+          </Folder>
+        ))}
+      </div>
+    </div>
+  </Band>
+  </div>
+  <section class="wrap duo gap">
+    <div class="stick"><p class="label under">Services</p><h2><em>What I do</em> Support that keeps your week moving</h2><p>Executive, administrative and operations support, from your inbox to your workflows.</p><p><a class="go" href="/services/">See every service <Icon name="out" /></a></p><Desk /></div>
+    <ol class="rows">{services.map((s) => <li><h3>{s.name}</h3><p>{s.line}</p><ul class="dots">{s.items.slice(0, 3).map((i) => <li>{i}</li>)}</ul></li>)}</ol>
+  </section>
+  <section class="wrap gap">
+    <p class="through">About me</p>
+    <div class="meet"><Folder as="div" tab="Portrait" tone="taupe" class="mine" files={['certificate']}><Shot slot="sheet" kind="photo" file="portrait-about" caption="Portrait, standing" alt="Precious Michael" plain /><p class="mine-of">Precious Michael</p><p>Executive virtual assistant</p></Folder>
+      <div><p class="area">Hi, I’m Precious</p><h2>I take care of the details behind the scenes.</h2><i class="dash"></i><p>I am a detail-oriented, proactive executive virtual assistant with a background in computer science, customer service and sales, alongside practical virtual assistant training.</p>
+        <dl class="facts"><div><dt>Certified by</dt><dd>{certificate.issuer}</dd></div><div><dt>Based in</dt><dd>Kaduna, Nigeria</dd></div><div><dt>Working</dt><dd>Remotely</dd></div></dl>
+        <p><a class="btn line" href="/about/">More about me <Icon name="right" /></a></p></div></div>
+  </section>
+  <section class="path"><div class="path-pin">
+    <div class="wrap head"><div><p class="label under">How it starts</p><h2>A clear path from first call to steady support.</h2></div><p class="lead">Organised support, without the chasing. <a href="/services/#start">Read each step</a></p></div>
+    <div class="wrap"><ol class="way">{steps.map((s, i) => <li style={`--n:${i + 1}`}><div class="say"><h3>{s.name}</h3><p>{s.brief}</p></div><i class="dot"></i><div class="strips"><Scene n={i + 1} label={s.scene} /></div></li>)}</ol></div>
+  </div></section>
+  <div class="wrap gap"><Hours /></div>
+  <Ways />
+  <Faq />
+</Base>

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Shot from '../components/Shot.astro';
+import { certificate as c, links, tools } from '../data/site';
+---
+<Base title="About, Precious Michael" description="Precious Michael is an executive virtual assistant with a background in computer science, customer service and sales.">
+  <section class="wrap meet top">
+    <Shot kind="photo" file="portrait-about" caption="Portrait, standing" alt="Precious Michael" eager />
+    <div><p class="label">About me</p><h1>Hi, I’m Precious.</h1>
+      <p class="lead">I am a detail-oriented, proactive executive virtual assistant. I help executives, entrepreneurs and business owners stay organised, manage priorities and operate efficiently.</p>
+      <ul class="where"><li><Icon name="pin" /><span><i>Based in</i>Kaduna, Nigeria</span></li><li><Icon name="globe" /><span><i>Working</i>Remotely</span></li></ul>
+      <p class="row"><a class="btn" href={links.book}>Book a discovery call <Icon name="out" /></a><a class="btn line" href="/work/">See my work</a></p></div>
+  </section>
+  <section class="wrap story gap">
+    <div><p class="label under">My story</p><h2>From computer science to calm calendars.</h2></div>
+    <div><p>I provide reliable executive and administrative support: email and calendar management, meeting coordination, data and task management, and workflow organisation, so nothing important falls through the cracks.</p>
+      <p>My background is in computer science, customer service and sales, alongside practical virtual assistant training. That has given me strong skills in organisation, communication, documentation, research and problem-solving.</p>
+      <p>My goal is simple: to take care of the details behind the scenes, so you can focus on important decisions and growing your business.</p></div>
+  </section>
+  <section class="wrap gap cert">
+    <div><p class="label under">Training</p><h2>Trained and certified.</h2><p class="lead">{c.name}</p>
+      <dl><div><dt>Issued by</dt><dd>{c.issuer}</dd></div><div><dt>Trainer</dt><dd>{c.trainer}, founder</dd></div><div><dt>Certificate ID</dt><dd>{c.id}</dd></div><div><dt>Issued on</dt><dd>{c.date}</dd></div></dl>
+      <p>Skills covered include {c.skills.slice(0, -1).map((s) => s.toLowerCase()).join(', ')}, and {c.skills.at(-1)!.toLowerCase()}.</p></div>
+    <Shot file="certificate" caption="Certificate of Completion" />
+  </section>
+  <section class="wrap gap"><div class="head"><div><p class="label under">Tools I use</p><h2>The platforms I work in.</h2></div><p class="lead">The platforms behind the systems I build and the support I deliver every day.</p></div>
+    <dl class="tools">{tools.map(([g, l]) => <div><dt>{g}</dt><dd>{l.map((t) => <span>{t}</span>)}</dd></div>)}</dl></section>
+</Base>

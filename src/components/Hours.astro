@@ -1,0 +1,23 @@
+---
+// Her day is 9am to 6pm in Africa/Lagos. The page adds the visitor's own zone when it loads.
+import { rowHtml } from '../data/hours';
+interface Props { tall?: boolean }
+const rows = [['Africa/Lagos', 'Kaduna'], ['Europe/London', 'London'], ['America/New_York', 'New York']];
+---
+<section class={`hours io ${Astro.props.tall ? 'tall' : 'wide'}`} aria-labelledby="hours-title">
+  <div><p class="label">Working hours</p><h2 id="hours-title">My working day, in your time</h2><p>Monday to Saturday</p></div>
+  <div id="hours">{rows.map(([z, n]) => <Fragment set:html={rowHtml(z, n, new Date())} />)}</div>
+</section>
+<script>
+  import { rowHtml, same } from '../data/hours';
+  const box = document.getElementById('hours');
+  if (box) {
+    const now = new Date();
+    const mine = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const rows = [['Africa/Lagos', 'Kaduna'], ['Europe/London', 'London'], ['America/New_York', 'New York']];
+    const match = rows.find(([z]) => same(z, mine, now));
+    if (match) match[1] += ', same as yours';
+    else if (mine) rows.splice(1, 0, [mine, 'Your time']);
+    box.innerHTML = rows.map(([z, n]) => rowHtml(z, n, now)).join('');
+  }
+</script>

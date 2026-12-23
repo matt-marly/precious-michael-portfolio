@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Drawing from '../../components/Drawing.astro';
+import Icon from '../../components/Icon.astro';
+import Shot from '../../components/Shot.astro';
+import { projects } from '../../data/projects';
+export const getStaticPaths = () => projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, prev: projects[i - 1], next: projects[i + 1] } }));
+const { p, prev, next } = Astro.props;
+---
+<Base title={`${p.title}, Precious Michael`} description={p.summary} ask={p.ask}>
+  <article class="wrap side project">
+    <header class="stick"><a class="back" href="/work/"><Icon name="left" />All projects</a><h1>{p.title}</h1><p>{p.area}</p><hr />
+      <dl><div><dt>Type</dt><dd>Sample project</dd></div>{p.client && <div><dt>For</dt><dd>{p.client}</dd></div>}{p.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      {p.link && <a class="go" href={p.link.href}>{p.link.label} <Icon name="out" /></a>}</header>
+    <div>
+      <figure class="stage io"><div class="strips"><Drawing slug={p.slug} label={p.drawing} /></div><figcaption>{p.drawing}</figcaption></figure>
+      <section><h2>Overview</h2><p>{p.summary}</p></section>
+      <section><h2>The problem</h2><p>{p.problem}</p></section>
+      <section><h2>What I did</h2><div><p>{p.did}</p><ul>{p.points.map((x) => <li>{x}</li>)}</ul></div></section>
+      <section><h2>The result</h2><p class="result">{p.result}</p></section>
+      <section><h2>Skills used</h2><ul class="dots">{p.skills.map((s) => <li>{s}</li>)}</ul></section>
+      <h2>Pictures</h2><p class="made safe">Private messages, names and addresses are covered. Open a picture to see it larger.</p><div class={`shots n${p.shots.length}`}>{p.shots.map((s) => <Shot {...s} />)}</div>
+    </div>
+  </article>
+  <nav class="wrap pager" aria-label="Projects">
+    {prev ? <a href={`/work/${prev.slug}/`}><b><Icon name="left" /></b><span><i>Previous</i>{prev.area}</span></a> : <a href="/work/"><b><Icon name="left" /></b><span><i>Back to</i>All work</span></a>}
+    {next ? <a href={`/work/${next.slug}/`}><span><i>Next</i>{next.area}</span><b><Icon name="right" /></b></a> : <a href="/work/"><span><i>Back to</i>All work</span><b><Icon name="right" /></b></a>}
+  </nav>
+</Base>

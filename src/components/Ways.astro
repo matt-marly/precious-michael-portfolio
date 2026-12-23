@@ -1,0 +1,12 @@
+---
+import Band from './Band.astro';
+import Icon from './Icon.astro';
+import { links, options } from '../data/site';
+---
+<Band tone="dark">
+  <div class="wrap ways">
+    <div class="stick"><p class="label">Ways to work</p><h2>Three ways to work with me</h2><p class="soft">Choose by how much support your week needs, then book a discovery call for a quote.</p>
+      <div class="aside"><h3>Not sure where to start?</h3><p class="soft">Tell me what is taking your time: customer support, operations, executive admin, or all three.</p><a class="go" href={links.whatsapp}>Chat on WhatsApp <Icon name="out" /></a></div></div>
+    <div>{options.map((o) => <article><header><div><h3>{o.name}</h3><p class="soft">{o.line}</p></div><p class="hours-of">{o.hours}</p></header><div class="foot-of"><ul>{o.items.map((i) => <li><Icon name="check" />{i}</li>)}</ul><a class="btn deep" href={links.book}>Book a call <Icon name="out" /></a></div></article>)}</div>
+  </div>
+</Band>

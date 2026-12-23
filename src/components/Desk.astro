@@ -1,0 +1,20 @@
+---
+// An original still life for the services section: her desk at 9am.
+const k = 'desk' + Astro.url.pathname.replace(/\W/g, '');
+---
+<svg class="desk" viewBox="0 0 420 400" role="img" aria-label="A desk with a planner, two notebooks, a cup and a clock at 9am">
+  <defs>
+    <linearGradient id={`${k}d1`} x1="0" x2="1"><stop stop-color="#EDE4DA" /><stop offset="1" stop-color="#CFC0AF" /></linearGradient>
+    <linearGradient id={`${k}d2`} x1="0" x2="1"><stop stop-color="#D9CBBB" /><stop offset="1" stop-color="#AD9C89" /></linearGradient>
+    <radialGradient id={`${k}d3`}><stop stop-color="#1C1815" stop-opacity=".22" /><stop offset="1" stop-color="#1C1815" stop-opacity="0" /></radialGradient>
+  </defs>
+  <ellipse cx="210" cy="380" rx="204" ry="16" fill={`url(#${k}d3)`} />
+  <path d="M24 288h340v92H24z" fill={`url(#${k}d1)`} /><path d="M364 288l26-20v92l-26 20z" fill="#B9A896" /><path d="M24 288l26-20h340l-26 20z" fill="#F6F0E9" />
+  <path d="M70 246h224v28H70z" fill="#FBFAF8" /><path d="M70 246h224v4H70zM70 270h224v4H70z" fill="#8A7968" />
+  <path d="M86 216h196v30H86z" fill="#F3EEE8" /><path d="M86 216h196v4H86zM86 242h196v4H86z" fill="#1C1815" />
+  <path d="M116 216c0-52 6-92 6-92h112s6 40 6 92z" fill="#FBFAF8" stroke="#D8CFC5" /><path d="M122 124h112l2 20H120z" fill="#1C1815" />
+  <g fill="#BAAD9D"><rect x="136" y="156" width="18" height="12" rx="2" /><rect x="162" y="156" width="18" height="12" rx="2" /><rect x="188" y="156" width="30" height="12" rx="2" fill="#1C1815" /><rect x="136" y="176" width="44" height="12" rx="2" /><rect x="188" y="176" width="18" height="12" rx="2" /><rect x="136" y="196" width="18" height="12" rx="2" fill="#E4DBD1" /><rect x="162" y="196" width="56" height="12" rx="2" /></g>
+  <path d="M306 226h62v28c0 10-8 18-18 18h-26c-10 0-18-8-18-18z" fill={`url(#${k}d2)`} /><path d="M368 234c20-3 20 24-2 24" fill="none" stroke="#AD9C89" stroke-width="6" /><ellipse cx="337" cy="226" rx="31" ry="5" fill="#4A3B30" />
+  <circle cx="300" cy="84" r="60" fill={`url(#${k}d1)`} /><circle cx="300" cy="84" r="49" fill="#FBFAF8" /><path d="M300 84V48M300 84h-26" stroke="#1C1815" stroke-width="3" stroke-linecap="round" /><circle cx="300" cy="84" r="4" fill="#8A7968" />
+  <path d="M300 41v6M300 121v6M257 84h6M337 84h6" stroke="#8A7968" stroke-width="2" />
+</svg>

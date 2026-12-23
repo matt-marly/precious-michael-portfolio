@@ -1,0 +1,5 @@
+---
+import { questions } from '../data/site';
+---
+<section class="wrap faq gap"><h2>Before you book</h2><p>Short answers on trials, hours, cost and updates</p>
+  <div>{questions.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}</div></section>

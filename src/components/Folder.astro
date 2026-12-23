@@ -1,0 +1,28 @@
+---
+// A paper folder that opens when it comes into view: the sheets rise out of the pocket and the front tips forward.
+// `wide` puts the words on a tall front panel beside the sheets. Without it the words sit on a low pocket under them.
+// Slots: "sheet" is the page on top, the default slot is what is written on the front.
+import { Image } from 'astro:assets';
+interface Props { tab: string; at?: number; tone?: 'light' | 'night' | 'taupe'; wide?: boolean; files?: string[]; prints?: { file: string; alt: string }[]; class?: string; as?: 'article' | 'div' }
+const { tab, at = 0, tone = 'light', wide = false, files = [], prints, class: extra = '', as: Tag = 'article' } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*.{png,jpg,jpeg,webp}', { eager: true });
+const find = (f?: string) => f && Object.entries(all).find(([k]) => k.split('/').pop()!.replace(/\.\w+$/, '') === f)?.[1].default;
+const back = [files[0], files[1]].map(find);
+const pair = prints?.map((p) => ({ ...p, img: find(p.file) }));
+---
+<Tag class={`folder io ${tone} ${wide ? 'wide' : 'low'} ${extra}`} style={`--at:${at}`}>
+  <p class="f-tab"><svg viewBox="0 0 28 38" width="28" height="38" aria-hidden="true"><path d="M0 38C16 38 12 0 28 0V38Z" /></svg><span>{tab}</span><svg viewBox="0 0 28 38" width="28" height="38" aria-hidden="true"><path d="M28 38C12 38 16 0 0 0V38Z" /></svg></p>
+  <div class="f-back"></div>
+  <div class="f-in">
+    <div class="f-sheets">
+      {pair
+        ? <><div class="sheet s1" aria-hidden="true"><i></i></div>{pair.map((p, i) => <div class={`sheet print s${i + 2}`}>{p.img ? <Image src={p.img} alt={p.alt} widths={[480, 800, 1200]} sizes="(max-width: 1000px) 92vw, 640px" loading="lazy" /> : <slot name="sheet" />}</div>)}</>
+        : <>{back.map((img, i) => <div class={`sheet s${i + 1}`} aria-hidden="true">{img ? <Image src={img} alt="" widths={[480, 800]} sizes="560px" loading="lazy" /> : <i></i>}</div>)}<div class="sheet s3"><slot name="sheet" /></div></>}
+    </div>
+    <div class="f-front">
+      {wide && <svg class="f-curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C64 0 30 100 100 100H0Z" /></svg>}
+      <svg class="f-step" viewBox="0 0 236 30" width="236" height="30" aria-hidden="true"><path d="M0 30V14C0 6 6 0 14 0H150C190 0 186 30 230 30Z" /></svg>
+      <div class="f-words"><slot /></div>
+    </div>
+  </div>
+</Tag>

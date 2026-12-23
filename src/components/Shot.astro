@@ -1,0 +1,14 @@
+---
+// Drop the real file in src/assets/images/<file>.(png|jpg|webp) and it replaces the placeholder.
+import { Image } from 'astro:assets';
+interface Props { file: string; caption: string; kind?: 'photo' | 'shot'; alt?: string; eager?: boolean; plain?: boolean }
+const { file, caption, kind = 'shot', alt = caption, eager = false, plain = false } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*.{png,jpg,jpeg,webp}', { eager: true });
+const hit = Object.entries(all).find(([k]) => k.split('/').pop()!.replace(/\.\w+$/, '') === file)?.[1].default;
+---
+<figure class={`${kind} ${file}`}>
+  {hit
+    ? <a href={hit.src} class={`zoom${plain ? '' : ' strips'}`}><Image src={hit} alt={alt} widths={[480, 730, 1200]} sizes={kind === 'photo' ? '(max-width: 800px) 100vw, 560px' : '(max-width: 800px) 100vw, 784px'} loading={eager ? 'eager' : 'lazy'} /></a>
+    : <div class={`holder${plain ? '' : ' strips'}`}><i class="sun" aria-hidden="true"></i><b>{kind === 'photo' ? 'Photo to come' : 'Picture to come'}</b><span>{caption}</span></div>}
+  {kind === 'shot' && <figcaption>{caption}</figcaption>}
+</figure>
