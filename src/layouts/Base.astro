@@ -5,11 +5,16 @@ import '@fontsource/instrument-sans/latin-400.css';
 import '@fontsource/instrument-sans/latin-500.css';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
-import Dial from '../components/Dial.astro';
+import { Image } from 'astro:assets';
+import Book from '../components/Book.astro';
+import Mark from '../components/Mark.astro';
+import WhatsApp from '../components/WhatsApp.astro';
+import studio from '../assets/images/portrait-studio.webp';
+import standing from '../assets/images/portrait-about.webp';
 import { links, nav } from '../data/site';
 import { file as cv } from '../data/cv';
-interface Props { title: string; description: string; ask?: string | false }
-const { title, description, ask = 'Ready to get your time back?' } = Astro.props;
+interface Props { title: string; description: string; ask?: string | false; pic?: 'studio' | 'standing' }
+const { title, description, ask = 'Ready to get your time back?', pic = 'studio' } = Astro.props;
 const here = Astro.url.pathname;
 const on = (h: string) => (h === '/' ? here === '/' : here.startsWith(h));
 const missing = here.startsWith('/404');
@@ -23,7 +28,7 @@ const address = Astro.site && !missing ? new URL(here, Astro.site).href : undefi
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="theme-color" content="#FBFAF8" />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta property="og:title" content={title} />
@@ -35,7 +40,7 @@ const address = Astro.site && !missing ? new URL(here, Astro.site).href : undefi
   {missing && <meta name="robots" content="noindex" />}
   <script is:inline data-first>
     // Motion is added on top of a page that already works. If the motion file never arrives, everything simply shows.
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('move'); setTimeout(() => window.moving || document.documentElement.classList.remove('move'), 4000); }
+    { const c = document.documentElement.classList; c.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) c.add('move'); setTimeout(() => window.moving || c.remove('js', 'move'), 4000); }
   </script>
 </head>
 <body>
@@ -44,25 +49,27 @@ const address = Astro.site && !missing ? new URL(here, Astro.site).href : undefi
     <a class="brand" href="/" aria-label="Precious Michael, home"><span>Precious Michael</span></a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
     <nav id="nav" aria-label="Main">{nav.map((n) => <a href={n.href} aria-current={on(n.href) ? 'page' : undefined}>{n.label}</a>)}</nav>
-    <a class="btn" href={links.book}>Book a call</a>
+    <Book />
   </div></header>
   <main id="main"><slot /></main>
   {ask && <section class="close wrap gap">
     <div><p class="label">Let’s work together</p><h2>{ask}</h2><i class="dash"></i>
       <p>Tell me what is taking your time and I will reply with how I can help and what I would need from you to start.</p>
-      <p class="row"><a class="btn" href={links.book}>Book a discovery call <Icon name="out" /></a><a class="btn line" href={links.whatsapp}>WhatsApp me</a></p></div>
-    <Dial />
+      <p class="row"><Book label="Book a discovery call" /><WhatsApp /></p></div>
+    <div class={`strips with ${pic}`}><Image src={pic === 'studio' ? studio : standing} alt="Precious Michael" widths={[480, 800, 1200]} sizes="(max-width: 900px) 92vw, 540px" quality={86} loading="lazy" /></div>
   </section>}
   <footer><div class="wrap">
-    <div class="cols4">
-      <div><p class="brand"><span>Precious Michael</span></p><p class="soft">Executive virtual assistant. I take care of the details behind the scenes, so you can focus on growing your business.</p></div>
-      <div><h2>Pages</h2>{nav.map((n) => <a href={n.href}>{n.label}</a>)}</div>
-      <div><h2>Connect</h2><a href={links.book}>Book a call</a><a href={links.whatsapp}>WhatsApp</a><a href={links.linkedin}>LinkedIn</a><a href={cv} download>Download CV</a></div>
-      <div><h2>Contact</h2><a href={links.mailto}>{links.email}</a><p>Kaduna, Nigeria</p><p>Monday to Saturday, 9am to 6pm WAT</p></div>
-    </div>
-    <div class="end"><p>© Precious Michael</p><a href="#top">Back to top</a></div>
+    <p class="last">I take care of the details behind the scenes, so you can focus on growing your business.</p>
+    <ul class="reach-me">
+      <li><a href={links.whatsapp}><span class="disc"><Mark name="WhatsApp" size={34} /></span>WhatsApp</a></li>
+      <li><a href={links.linkedin}><span class="disc"><Mark name="LinkedIn" size={30} /></span>LinkedIn</a></li>
+      <li><a href={links.mailto}><span class="disc"><Mark name="Gmail" size={24} /></span>Email</a></li>
+      <li><a href={links.book}><span class="disc"><Mark name="PickTime" size={34} /></span>Book a call</a></li>
+    </ul>
+    <nav class="more" aria-label="All pages">{nav.map((n) => <a href={n.href}>{n.label}</a>)}<a href={cv} download>Download CV</a></nav>
+    <div class="end"><p><b>© Precious Michael</b>, executive virtual assistant</p><p>Kaduna, Nigeria</p><p>Monday to Saturday, 9am to 6pm WAT</p><p><a href={links.mailto}>{links.email}</a></p><p><a href="#top">Back to top</a></p></div>
   </div></footer>
-  <div class="dock"><a class="btn" href={links.book}>Book a call</a><a class="btn line" href={links.whatsapp}>WhatsApp</a></div>
+  <div class="dock"><Book /><WhatsApp label="WhatsApp" /></div>
   <script is:inline>
     {
       const b = document.querySelector('.menu'), n = document.getElementById('nav');

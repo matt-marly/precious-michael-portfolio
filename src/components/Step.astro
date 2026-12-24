@@ -1,0 +1,9 @@
+---
+// The picture for one step, once it has one.
+import { Image } from 'astro:assets';
+interface Props { photo: string; file?: string }
+const { photo, file } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*.{png,jpg,jpeg,webp}', { eager: true });
+const hit = file && Object.entries(all).find(([k]) => k.split('/').pop()!.replace(/\.\w+$/, '') === file)?.[1].default;
+---
+{hit && <div class="strips"><Image class="scene" src={hit} alt={photo} widths={[480, 800, 1200]} sizes="(max-width: 900px) 440px, 760px" loading="lazy" /></div>}

@@ -87,9 +87,38 @@ document.addEventListener('click', (e) => {
   look.showModal();
 });
 
-// The strip of tools runs by itself, so it can be paused.
-const strip = document.querySelector<HTMLElement>('.strip'), hold = strip?.querySelector<HTMLButtonElement>('.hold');
-if (strip && hold && document.documentElement.classList.contains('move')) {
-  hold.hidden = false;
-  hold.addEventListener('click', () => { const held = strip.classList.toggle('held'); hold.textContent = held ? 'Play' : 'Pause'; });
+// The chat behind her photo. Opening it shrinks the photo into the chat's round picture; the answers are the ones on this site.
+const face = document.querySelector<HTMLElement>('.face');
+if (face) {
+  const get = <T extends HTMLElement>(s: string) => face.querySelector<T>(s)!;
+  const tab = get<HTMLButtonElement>('.chat-tab'), box = get('.chat-box'), shut = get<HTMLButtonElement>('.chat-x'), log = get('.log'), asks = get('.asks');
+  const her = get('.her'), img = get<HTMLImageElement>('.her img');
+  tab.hidden = shut.hidden = false; box.inert = true;
+  // Where her face is in the picture file, as parts of its width: middle, and half the size of the circle around it.
+  const spot = { x: 0.458, y: 0.457, r: 0.3 };
+  const fit = () => {
+    const w = her.offsetWidth, h = her.offsetHeight, nw = +img.getAttribute('width')!, nh = +img.getAttribute('height')!;
+    const full = nw * Math.max(w / nw, h / nh), x = (w - full) / 2 + spot.x * full, y = spot.y * full, r = spot.r * full;
+    const at = box.getBoundingClientRect(), me = face.getBoundingClientRect(), size = 64, k = size / (2 * r);
+    const set = (n: string, v: number) => face.style.setProperty(n, `${v.toFixed(2)}px`);
+    set('--ct', Math.max(0, y - r)); set('--cr', w - x - r); set('--cb', h - y - r); set('--cl', x - r); set('--round', r);
+    face.style.setProperty('--k', k.toFixed(4)); set('--tx', at.left - me.left + 18 + size / 2 - k * x); set('--ty', 16 + size / 2 - k * y);
+  };
+  const turn = (open: boolean) => {
+    fit(); face.classList.toggle('open', open); tab.setAttribute('aria-expanded', String(open)); box.inert = !open; tab.inert = open;
+    if (open) { shut.focus({ preventScroll: true }); face.scrollIntoView({ block: 'nearest', behavior: move ? 'smooth' : 'auto' }); } else tab.focus({ preventScroll: true });
+  };
+  tab.addEventListener('click', () => turn(true)); shut.addEventListener('click', () => turn(false));
+  face.addEventListener('keydown', (e) => { if (e.key === 'Escape' && face.classList.contains('open')) turn(false); });
+  new ResizeObserver(fit).observe(face);
+  const add = (cls: string, text: string) => { const p = document.createElement('p'); p.className = cls; p.textContent = text; log.append(p); log.scrollTop = log.scrollHeight; return p; };
+  asks.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest('button'); if (!b) return;
+    const next = (b.nextElementSibling ?? b.previousElementSibling) as HTMLElement | null;
+    add('say-out', b.textContent!); b.remove(); (next ?? shut).focus({ preventScroll: true });
+    if (!move) return void add('say-in', b.dataset.a!);
+    const dots = document.createElement('p'); dots.className = 'say-in typing'; dots.setAttribute('aria-hidden', 'true'); dots.innerHTML = '<i></i><i></i><i></i>';
+    log.append(dots); log.scrollTop = log.scrollHeight;
+    setTimeout(() => { dots.remove(); add('say-in', b.dataset.a!); }, 650);
+  });
 }

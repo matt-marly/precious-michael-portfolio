@@ -2,17 +2,19 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Shot from '../components/Shot.astro';
+import Book from '../components/Book.astro';
+import Mark from '../components/Mark.astro';
 import Tool from '../components/Tool.astro';
-import { certificate as c, links, tools } from '../data/site';
+import { certificate as c, tools } from '../data/site';
 import { file as cv } from '../data/cv';
 ---
-<Base title="About, Precious Michael" description="Precious Michael is an executive virtual assistant with a background in computer science, customer service and sales.">
+<Base title="About, Precious Michael" description="Precious Michael is an executive virtual assistant with a background in computer science, customer service and sales." pic="standing">
   <section class="wrap meet top">
     <Shot kind="photo" file="portrait-studio" caption="Portrait in the studio" alt="Precious Michael" eager />
     <div><p class="label">About me</p><h1>Hi, I’m Precious.</h1>
       <p class="lead">I am a detail-oriented, proactive executive virtual assistant. I help executives, entrepreneurs and business owners stay organised, manage priorities and operate efficiently.</p>
       <ul class="where"><li><Icon name="pin" /><span><i>Based in</i>Kaduna, Nigeria</span></li><li><Icon name="globe" /><span><i>Working</i>Remotely</span></li></ul>
-      <p class="row"><a class="btn" href={links.book}>Book a discovery call <Icon name="out" /></a><a class="btn line" href={cv} download>Download CV <Icon name="down" /></a></p></div>
+      <p class="row"><Book label="Book a discovery call" /><a class="btn line" href={cv} download>Download CV <Icon name="down" /></a></p></div>
   </section>
   <section class="wrap story gap">
     <div><p class="label under">My story</p><h2>From computer science to calm calendars.</h2></div>
@@ -21,7 +23,7 @@ import { file as cv } from '../data/cv';
       <p>My goal is simple: to take care of the details behind the scenes, so you can focus on important decisions and growing your business.</p></div>
   </section>
   <section class="wrap gap cert">
-    <div><p class="label under">Training</p><h2>Trained and certified.</h2><p class="lead">{c.name}</p>
+    <div><p class="label under">Training</p><Mark name="Digital Witch" size={96} alt="Digital Witch Support Community" /><h2>Trained and certified.</h2><p class="lead">{c.name}</p>
       <dl><div><dt>Issued by</dt><dd>{c.issuer}</dd></div><div><dt>Trainer</dt><dd>{c.trainer}, founder</dd></div><div><dt>Certificate ID</dt><dd>{c.id}</dd></div><div><dt>Issued on</dt><dd>{c.date}</dd></div></dl>
       <p>Skills covered include {c.skills.slice(0, -1).map((s) => s.toLowerCase()).join(', ')}, and {c.skills.at(-1)!.toLowerCase()}.</p></div>
     <Shot file="certificate" caption="Certificate of Completion" />

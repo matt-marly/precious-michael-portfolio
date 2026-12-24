@@ -2,15 +2,17 @@
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import Hours from '../components/Hours.astro';
+import Book from '../components/Book.astro';
+import Mark from '../components/Mark.astro';
 import Icon from '../components/Icon.astro';
 import { links } from '../data/site';
 ---
 <Base title="Contact, Precious Michael" description="Book a discovery call, or reach Precious Michael by WhatsApp, email or LinkedIn." ask={false}>
   <section class="wrap reach top">
     <div><p class="label under">Get in touch</p><h1>Tell me what is taking your time.</h1><p class="lead">Customer support, operations, executive admin, or all three.</p>
-      <ul><li><a href={links.whatsapp}><span>WhatsApp</span>{links.whatsappText}<Icon name="out" /></a></li><li><a href={links.mailto}><span>Email</span>{links.email}<Icon name="out" /></a></li><li><a href={links.linkedin}><span>LinkedIn</span>{links.linkedinText}<Icon name="out" /></a></li><li><a href="/cv/"><span>CV</span>Read it or download the PDF<Icon name="right" /></a></li></ul>
-      <a class="btn send" href={links.book}>Book a discovery call</a><p class="made">Pick a time that suits you.</p></div>
+      <ul><li><a href={links.whatsapp}><Mark name="WhatsApp" size={32} /><span>WhatsApp</span><b>{links.whatsappText}</b><Icon name="out" /></a></li><li><a href={links.mailto}><Mark name="Gmail" size={24} /><span>Email</span><b>{links.email}</b><Icon name="out" /></a></li><li><a href={links.linkedin}><Mark name="LinkedIn" size={28} /><span>LinkedIn</span><b>{links.linkedinText}</b><Icon name="out" /></a></li><li><a href="/cv/"><Icon name="page" /><span>CV</span><b>Read it or download the PDF</b><Icon name="right" /></a></li></ul>
+      <Book class="send" label="Book a discovery call" /><p class="made">Pick a time that suits you.</p></div>
     <Hours tall />
   </section>
   <Faq />
-</Base>
+  </Base>

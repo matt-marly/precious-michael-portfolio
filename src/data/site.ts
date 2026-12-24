@@ -24,13 +24,14 @@ export const services = [
   { name: 'Meeting and communication coordination', line: 'Meetings scheduled with an agenda, then documented with a follow-up summary.', short: 'Meetings', work: 'calendar-booking', items: ['Meeting scheduling', 'Agenda preparation', 'Meeting documentation', 'Follow-up summaries', 'Team communication support'] },
   { name: 'Business operations and workflow automation', line: 'Processes written down as SOPs, with routine tasks automated.', short: 'Operations and automation', work: 'ai-screening', items: ['Workflow organisation', 'Process documentation', 'SOP creation', 'Task automation', 'Digital workspace organisation'] },
 ];
-export const steps = [
-  { name: 'Discovery call', short: 'Call', text: 'You reach out by email, WhatsApp or my booking link, and we schedule a quick call about your needs, your priorities and where you are losing time.', brief: 'We schedule a quick call about your needs, your priorities and where you are losing time.', scene: 'A phone with a call coming in, beside a cup and a note pad' },
-  { name: 'Proposal and agreement', short: 'Proposal', text: 'I send a customised proposal that outlines the services, the timeline and your engagement options.', brief: 'I send a customised proposal that outlines the services, the timeline and your engagement options.', scene: 'A printed proposal showing three options' },
-  { name: 'Contract and invoice', short: 'Contract', text: 'Once you are ready to go ahead, I send a contract and an initial invoice to start our partnership officially.', brief: 'Once you are ready to go ahead, I send a contract and an initial invoice.', scene: 'A signed agreement resting on an invoice' },
-  { name: 'Onboarding form', short: 'Form', text: 'You fill out a simple form and safely share the tools or accounts I need.', brief: 'You fill out a simple form and safely share the tools or accounts I need.', scene: 'A short form on a clipboard, with a key beside it' },
-  { name: 'A clear plan', short: 'Plan', text: 'I set up your priorities in one place, agree what “done” looks like for each task and confirm deadlines before I start. No guessing.', brief: 'I set up your priorities in one place and agree what “done” looks like. No guessing.', scene: 'A planner open at a week that is already laid out' },
-  { name: 'Steady work and a weekly update', short: 'Weekly update', text: 'Inbox, calendar, bookings, customer messages and project boards stay current. I flag urgent items the same day, and each week I tell you what was completed, what is in progress and what needs your decision.', brief: 'I flag urgent items the same day, and each week I tell you what needs your decision.', scene: 'A weekly update with progress bars and a short checklist' },
+// `file` is a picture in src/assets/images, and `photo` describes it. A step without a file shows no picture.
+export const steps: { name: string; short: string; text: string; brief: string; photo: string; file?: string }[] = [
+  { name: 'Discovery call', short: 'Call', text: 'You reach out by email, WhatsApp or my booking link, and we schedule a quick call about your needs, your priorities and where you are losing time.', brief: 'We schedule a quick call about your needs, your priorities and where you are losing time.', photo: 'Precious on a call' },
+  { name: 'Proposal and agreement', short: 'Proposal', text: 'I send a customised proposal that outlines the services, the timeline and your engagement options.', brief: 'I send a customised proposal that outlines the services, the timeline and your engagement options.', photo: 'Hands reading a proposal' },
+  { name: 'Contract and invoice', short: 'Contract', text: 'Once you are ready to go ahead, I send a contract and an initial invoice to start our partnership officially.', brief: 'Once you are ready to go ahead, I send a contract and an initial invoice.', photo: 'Signing a contract' },
+  { name: 'Onboarding form', short: 'Form', text: 'You fill out a simple form and safely share the tools or accounts I need.', brief: 'You fill out a simple form and safely share the tools or accounts I need.', photo: 'Filling in a form' },
+  { name: 'A clear plan', short: 'Plan', text: 'I set up your priorities in one place, agree what “done” looks like for each task and confirm deadlines before I start. No guessing.', brief: 'I set up your priorities in one place and agree what “done” looks like. No guessing.', file: 'booking-week', photo: 'A managed week in Google Calendar, with names covered' },
+  { name: 'Steady work and a weekly update', short: 'Weekly update', text: 'Inbox, calendar, bookings, customer messages and project boards stay current. I flag urgent items the same day, and each week I tell you what was completed, what is in progress and what needs your decision.', brief: 'I flag urgent items the same day, and each week I tell you what needs your decision.', file: 'school-dashboard', photo: 'A dashboard that shows progress at a glance' },
 ];
 export const expect = [
   ['Reliable support', 'I am committed to completing tasks accurately and on time.'],
@@ -57,6 +58,8 @@ export const certificate = {
   name: 'In-Demand IT Skills Training', issuer: 'Digital Witch', trainer: 'Okeh Ekwutosi Cynthia', id: 'DWSC27081', date: '23 December 2026',
   skills: ['Virtual assistance', 'Customer service', 'Technical support', 'Email management', 'Calendar management', 'Workflow automation', 'Project management tools', 'Customer relationship management', 'Appointment setting and scheduling'],
 };
+// The chat on the home page answers with these and with `questions`. They are ready answers: nobody is typing.
+export const where = ['Where are you based?', 'I work remotely, from Kaduna, Nigeria.'];
 export const questions = [
   ['Can we start small?', 'Yes. I am happy to start with a small trial task.'],
   ['When do you work?', 'Monday to Saturday, 9am to 6pm in Kaduna, Nigeria (WAT). I work remotely with clients everywhere.'],

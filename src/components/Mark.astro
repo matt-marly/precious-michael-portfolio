@@ -1,0 +1,10 @@
+---
+// A company's own logo on its own, unchanged. Files live in src/assets/tools/, named after the company.
+interface Props { name: string; size?: number; alt?: string }
+const { name, size = 20, alt = '' } = Astro.props;
+const all = import.meta.glob<string>('../assets/tools/*.{svg,webp}', { eager: true, query: '?url&no-inline', import: 'default' });
+const file = name.toLowerCase().replace(/[^a-z]+/g, '-');
+const src = Object.entries(all).find(([k]) => k.split('/').pop()!.replace(/\.\w+$/, '') === file)?.[1];
+if (!src) throw new Error(`No logo for ${name}`);
+---
+<img class="mark" src={src} alt={alt} height={size} style={`height:${size}px`} loading="lazy" decoding="async" />

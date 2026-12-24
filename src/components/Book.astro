@@ -1,0 +1,8 @@
+---
+// Every booking button opens her PickTime page, so it carries PickTime's logo.
+import Mark from './Mark.astro';
+import { links } from '../data/site';
+interface Props { class?: string; label?: string }
+const { class: extra = '', label = 'Book a call' } = Astro.props;
+---
+<a class={`btn ${extra}`} href={links.book}><span class="chip"><Mark name="PickTime" size={20} /></span>{label}</a>

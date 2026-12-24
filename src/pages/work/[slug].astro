@@ -1,25 +1,27 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Drawing from '../../components/Drawing.astro';
+import Tool from '../../components/Tool.astro';
 import Icon from '../../components/Icon.astro';
 import Shot from '../../components/Shot.astro';
 import { projects } from '../../data/projects';
 export const getStaticPaths = () => projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, prev: projects[i - 1], next: projects[i + 1] } }));
 const { p, prev, next } = Astro.props;
+const first = p.shots.find((s) => s.file === p.prints.at(-1))!;
+const rest = p.shots.filter((s) => s !== first);
 ---
 <Base title={`${p.title}, Precious Michael`} description={p.summary} ask={p.ask}>
   <article class="wrap side project">
     <header class="stick"><a class="back" href="/work/"><Icon name="left" />All projects</a><h1>{p.title}</h1><p>{p.area}</p><hr />
-      <dl><div><dt>Type</dt><dd>Sample project</dd></div>{p.client && <div><dt>For</dt><dd>{p.client}</dd></div>}{p.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <dl><div><dt>Type</dt><dd>Personal project</dd></div>{p.business && <div><dt>Business</dt><dd>{p.business}</dd></div>}<div><dt>Live</dt><dd>{p.live}</dd></div><div><dt>{p.tools.length > 1 ? 'Tools' : 'Tool'}</dt><dd class="kit">{p.tools.map((t) => <Tool name={t} size={20} />)}</dd></div>{p.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       {p.link && <a class="go" href={p.link.href}>{p.link.label} <Icon name="out" /></a>}</header>
     <div>
-      <figure class="stage io"><div class="strips"><Drawing slug={p.slug} label={p.drawing} /></div><figcaption>{p.drawing}</figcaption></figure>
+      <div class="stage"><Shot {...first} /></div>
       <section><h2>Overview</h2><p>{p.summary}</p></section>
       <section><h2>The problem</h2><p>{p.problem}</p></section>
       <section><h2>What I did</h2><div><p>{p.did}</p><ul>{p.points.map((x) => <li>{x}</li>)}</ul></div></section>
       <section><h2>The result</h2><p class="result">{p.result}</p></section>
       <section><h2>Skills used</h2><ul class="dots">{p.skills.map((s) => <li>{s}</li>)}</ul></section>
-      <h2>Pictures</h2><p class="made safe">Private messages, names and addresses are covered. Open a picture to see it larger.</p><div class={`shots n${p.shots.length}`}>{p.shots.map((s) => <Shot {...s} />)}</div>
+      <h2>{rest.length > 1 ? 'More pictures' : 'One more picture'}</h2><p class="made safe">Private messages, names and addresses are covered. Open a picture to see it larger.</p><div class={`shots`}>{rest.map((s) => <Shot {...s} />)}</div>
     </div>
   </article>
   <nav class="wrap pager" aria-label="Projects">

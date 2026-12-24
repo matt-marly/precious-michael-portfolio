@@ -1,7 +1,0 @@
----
-// The picture for one step. The drawings are in art/step-1.svg to step-6.svg; these are exports of them, so phones have less to draw.
-import { Image } from 'astro:assets';
-interface Props { n: number; label: string }
-const all = import.meta.glob<{ default: ImageMetadata }>('../assets/steps/*.webp', { eager: true });
----
-<Image class="scene" src={all[`../assets/steps/step-${Astro.props.n}.webp`].default} alt={Astro.props.label} width={660} loading="lazy" />

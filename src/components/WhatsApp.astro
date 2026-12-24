@@ -1,0 +1,7 @@
+---
+import Mark from './Mark.astro';
+import { links } from '../data/site';
+interface Props { class?: string; label?: string }
+const { class: extra = 'line', label = 'WhatsApp me' } = Astro.props;
+---
+<a class={`btn ${extra}`} href={links.whatsapp}><Mark name="WhatsApp" size={22} />{label}</a>

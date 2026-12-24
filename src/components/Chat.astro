@@ -1,0 +1,29 @@
+---
+// Her photo with a chat tucked behind it. Closed, only the bar below the photo shows. Open, the photo shrinks into the chat's
+// round picture and the panel behind it is uncovered. Without scripts it is a plain card of facts under the photo.
+import { Image } from 'astro:assets';
+import her from '../assets/images/portrait-home.webp';
+import round from '../assets/images/portrait-round.webp';
+import Book from './Book.astro';
+import Icon from './Icon.astro';
+import WhatsApp from './WhatsApp.astro';
+import { questions, where } from '../data/site';
+const asks = [...questions, where];
+---
+<div class="face">
+  <div class="her"><div class="strips"><Image src={her} alt="Precious Michael" widths={[480, 640, her.width]} sizes="(max-width: 900px) 92vw, 544px" quality={90} loading="eager" fetchpriority="high" /></div></div>
+  <section class="chat" aria-label="Quick answers">
+    <button class="chat-tab" type="button" aria-expanded="false" aria-controls="chat-box" hidden>
+      <Image src={round} alt="" width={132} height={132} class="mini" loading="eager" />
+      <span class="chat-say"><b class="dotted go-dot">Available</b><span class="chat-line"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><span class="chat-word">Tap for quick answers</span></span></span>
+      <span class="chat-up"><Icon name="up" /></span>
+    </button>
+    <div class="chat-box" id="chat-box">
+      <header><div><p class="chat-who">Precious Michael</p><p class="dotted go-dot">Available</p></div><button class="chat-x" type="button" aria-label="Close quick answers" hidden><Icon name="close" /></button></header>
+      <div class="log" role="log" aria-label="Questions and answers"><p class="say-in">Happy to start with a small trial task.</p><p class="say-in pick">Pick a question and my ready answer will show here.</p>
+        <ul class="plain"><li><Icon name="globe" />Remote, from Kaduna, Nigeria</li><li><Icon name="clock" />Monday to Saturday, 9am to 6pm WAT</li></ul></div>
+      <div class="asks">{asks.map(([q, a]) => <button type="button" data-a={a}>{q}</button>)}</div>
+      <p class="chat-go"><WhatsApp label="WhatsApp" /><Book /></p>
+    </div>
+  </section>
+</div>
