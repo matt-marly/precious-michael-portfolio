@@ -2,15 +2,17 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Shot from '../components/Shot.astro';
+import Tool from '../components/Tool.astro';
 import { certificate as c, links, tools } from '../data/site';
+import { file as cv } from '../data/cv';
 ---
 <Base title="About, Precious Michael" description="Precious Michael is an executive virtual assistant with a background in computer science, customer service and sales.">
   <section class="wrap meet top">
-    <Shot kind="photo" file="portrait-about" caption="Portrait, standing" alt="Precious Michael" eager />
+    <Shot kind="photo" file="portrait-studio" caption="Portrait in the studio" alt="Precious Michael" eager />
     <div><p class="label">About me</p><h1>Hi, I’m Precious.</h1>
       <p class="lead">I am a detail-oriented, proactive executive virtual assistant. I help executives, entrepreneurs and business owners stay organised, manage priorities and operate efficiently.</p>
       <ul class="where"><li><Icon name="pin" /><span><i>Based in</i>Kaduna, Nigeria</span></li><li><Icon name="globe" /><span><i>Working</i>Remotely</span></li></ul>
-      <p class="row"><a class="btn" href={links.book}>Book a discovery call <Icon name="out" /></a><a class="btn line" href="/work/">See my work</a></p></div>
+      <p class="row"><a class="btn" href={links.book}>Book a discovery call <Icon name="out" /></a><a class="btn line" href={cv} download>Download CV <Icon name="down" /></a></p></div>
   </section>
   <section class="wrap story gap">
     <div><p class="label under">My story</p><h2>From computer science to calm calendars.</h2></div>
@@ -25,5 +27,5 @@ import { certificate as c, links, tools } from '../data/site';
     <Shot file="certificate" caption="Certificate of Completion" />
   </section>
   <section class="wrap gap"><div class="head"><div><p class="label under">Tools I use</p><h2>The platforms I work in.</h2></div><p class="lead">The platforms behind the systems I build and the support I deliver every day.</p></div>
-    <dl class="tools">{tools.map(([g, l]) => <div><dt>{g}</dt><dd>{l.map((t) => <span>{t}</span>)}</dd></div>)}</dl></section>
+    <dl class="tools">{tools.map(([g, l]) => <div><dt>{g}</dt><dd>{l.map((t) => <Tool name={t} />)}</dd></div>)}</dl></section>
 </Base>

@@ -86,3 +86,10 @@ document.addEventListener('click', (e) => {
   to.onload = () => to.classList.toggle('wide', to.naturalWidth > to.naturalHeight * 1.2);
   look.showModal();
 });
+
+// The strip of tools runs by itself, so it can be paused.
+const strip = document.querySelector<HTMLElement>('.strip'), hold = strip?.querySelector<HTMLButtonElement>('.hold');
+if (strip && hold && document.documentElement.classList.contains('move')) {
+  hold.hidden = false;
+  hold.addEventListener('click', () => { const held = strip.classList.toggle('held'); hold.textContent = held ? 'Play' : 'Pause'; });
+}

@@ -11,8 +11,10 @@ import Scene from '../components/Scene.astro';
 import Shot from '../components/Shot.astro';
 import Signature from '../components/Signature.astro';
 import Ways from '../components/Ways.astro';
-import { certificate, links, services, steps } from '../data/site';
+import Tool from '../components/Tool.astro';
+import { certificate, links, services, steps, tools } from '../data/site';
 import { projects } from '../data/projects';
+const all = tools.flatMap(([, names]) => names);
 const say = [['Your', 'time', 'back.', 'Your', 'business,'], ['beautifully', 'organised.']];
 ---
 <Base title="Precious Michael, executive virtual assistant" description="Executive virtual assistant in Kaduna, Nigeria, working remotely. Inbox, calendar, operations and automation, handled.">
@@ -26,11 +28,12 @@ const say = [['Your', 'time', 'back.', 'Your', 'business,'], ['beautifully', 'or
       <p class="row"><a class="btn" href="/work/">View my work <Icon name="out" /></a><a class="btn line" href="/about/">About me</a></p>
     </div>
     <div class="face">
-      <Shot kind="photo" file="portrait-home" caption="Portrait, cropped closer" alt="Precious Michael" eager />
+      <Shot kind="photo" file="portrait-home" caption="Portrait, smiling" alt="Precious Michael" eager />
       <aside><p class="label dotted go-dot">Available</p><h2>Happy to start with a small trial task</h2><ul><li><Icon name="globe" />Remote, from Kaduna, Nigeria</li><li><Icon name="clock" />Monday to Saturday,<br />9am to 6pm WAT</li><li><Icon name="chat" /><a href={links.whatsapp}>Message me on WhatsApp</a></li></ul><Signature /></aside>
     </div>
   </section>
-  <section class="strip wrap"><p class="label">Tools behind the work</p><ul>{['Gmail', 'Freshdesk', 'Airtable', 'Monday.com', 'PickTime', 'Google Calendar'].map((t) => <li>{t}</li>)}</ul></section>
+  <section class="strip wrap" aria-label="Tools I work with"><p class="label">Tools I work with</p><button class="hold" type="button" hidden>Pause</button>
+    <div class="run"><ul>{all.map((t) => <li><Tool name={t} /></li>)}</ul><ul class="again" aria-hidden="true">{all.map((t) => <li><Tool name={t} quiet /></li>)}</ul></div></section>
   </div>
   <Band tone="taupe">
     <div class="wrap">

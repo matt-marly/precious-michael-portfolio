@@ -4,10 +4,10 @@ import '@fontsource/lora/latin-400-italic.css';
 import '@fontsource/instrument-sans/latin-400.css';
 import '@fontsource/instrument-sans/latin-500.css';
 import '../styles/global.css';
-import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 import Dial from '../components/Dial.astro';
 import { links, nav } from '../data/site';
+import { file as cv } from '../data/cv';
 interface Props { title: string; description: string; ask?: string | false }
 const { title, description, ask = 'Ready to get your time back?' } = Astro.props;
 const here = Astro.url.pathname;
@@ -41,7 +41,7 @@ const address = Astro.site && !missing ? new URL(here, Astro.site).href : undefi
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar"><div class="wrap">
-    <a class="brand" href="/" aria-label="Precious Michael, home"><Logo height={21} /><span>Precious Michael</span></a>
+    <a class="brand" href="/" aria-label="Precious Michael, home"><span>Precious Michael</span></a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
     <nav id="nav" aria-label="Main">{nav.map((n) => <a href={n.href} aria-current={on(n.href) ? 'page' : undefined}>{n.label}</a>)}</nav>
     <a class="btn" href={links.book}>Book a call</a>
@@ -55,9 +55,9 @@ const address = Astro.site && !missing ? new URL(here, Astro.site).href : undefi
   </section>}
   <footer><div class="wrap">
     <div class="cols4">
-      <div><p class="brand"><Logo height={21} /><span>Precious Michael</span></p><p class="soft">Executive virtual assistant. I take care of the details behind the scenes, so you can focus on growing your business.</p></div>
+      <div><p class="brand"><span>Precious Michael</span></p><p class="soft">Executive virtual assistant. I take care of the details behind the scenes, so you can focus on growing your business.</p></div>
       <div><h2>Pages</h2>{nav.map((n) => <a href={n.href}>{n.label}</a>)}</div>
-      <div><h2>Connect</h2><a href={links.book}>Book a call</a><a href={links.whatsapp}>WhatsApp</a><a href={links.linkedin}>LinkedIn</a></div>
+      <div><h2>Connect</h2><a href={links.book}>Book a call</a><a href={links.whatsapp}>WhatsApp</a><a href={links.linkedin}>LinkedIn</a><a href={cv} download>Download CV</a></div>
       <div><h2>Contact</h2><a href={links.mailto}>{links.email}</a><p>Kaduna, Nigeria</p><p>Monday to Saturday, 9am to 6pm WAT</p></div>
     </div>
     <div class="end"><p>© Precious Michael</p><a href="#top">Back to top</a></div>

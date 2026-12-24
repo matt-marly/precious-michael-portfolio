@@ -1,0 +1,10 @@
+---
+// One tool: its maker's own logo, with its name. Logos live in src/assets/tools/, named after the tool.
+interface Props { name: string; quiet?: boolean }
+const { name, quiet = false } = Astro.props;
+const all = import.meta.glob<string>('../assets/tools/*.{svg,webp}', { eager: true, query: '?url&no-inline', import: 'default' });
+const file = name.toLowerCase().replace(/[^a-z]+/g, '-');
+const src = Object.entries(all).find(([k]) => k.split('/').pop()!.replace(/\.\w+$/, '') === file)?.[1];
+const whole = ['Google Workspace', 'Zapier'].includes(name); // these logos already spell the name
+---
+<span class={`tool${whole ? ' whole' : ''}`}>{src && <img src={src} alt={whole && !quiet ? name : ''} height="28" loading="lazy" decoding="async" />}{!whole && <b>{name}</b>}</span>

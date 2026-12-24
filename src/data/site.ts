@@ -12,6 +12,7 @@ export const nav = [
   { href: '/work/', label: 'Work' },
   { href: '/services/', label: 'Services' },
   { href: '/about/', label: 'About' },
+  { href: '/cv/', label: 'CV' },
   { href: '/contact/', label: 'Contact' },
 ];
 export const services = [
@@ -45,11 +46,12 @@ export const options = [
   { name: 'Contract projects', line: 'One system, built right', hours: 'Flexible scope', items: ['Short-term administrative support', 'Project coordination and organisation', 'One-time setups, such as a booking page, inbox clean-up or helpdesk', 'Seasonal assistance'] },
 ];
 export const tools = [
-  ['Email and files', ['Google Workspace', 'Gmail', 'Google Drive', 'Google Sheets', 'Google Docs', 'Dropbox']],
+  ['Email and files', ['Google Workspace', 'Gmail', 'Google Drive', 'Google Sheets', 'Google Docs', 'Dropbox', 'Microsoft Office']],
   ['Calendar and booking', ['Google Calendar', 'Calendly', 'PickTime']],
   ['Projects and data', ['Asana', 'Trello', 'ClickUp', 'Monday.com', 'Airtable']],
-  ['Customers', ['Freshdesk', 'HubSpot', 'Zendesk']],
+  ['Customers', ['Freshdesk', 'HubSpot', 'Zendesk', 'Intercom']],
   ['Messages, automation and design', ['Slack', 'Microsoft Teams', 'Zapier', 'Canva']],
+  ['Travel booking', ['Airbnb', 'Booking.com']],
 ] as [string, string[]][];
 export const certificate = {
   name: 'In-Demand IT Skills Training', issuer: 'Digital Witch', trainer: 'Okeh Ekwutosi Cynthia', id: 'DWSC27081', date: '23 December 2026',

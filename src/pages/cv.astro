@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { contact, file, jobs, kit, languages, learning, skills, summary } from '../data/cv';
+---
+<Base title="CV, Precious Michael" description="The CV of Precious Michael, executive virtual assistant in Kaduna, Nigeria, working remotely. Read it here or download the PDF." ask={false}>
+  <div class="wrap top cv-top"><p class="label">CV</p><a class="btn" href={file} download>Download CV (PDF) <Icon name="down" /></a></div>
+  <article class="wrap cv">
+    <header><h1>Precious Michael</h1><p class="cv-role">Executive Virtual Assistant</p>
+      <ul><li>Kaduna, Nigeria</li>{contact.map((c) => <li><a href={c.href}>{c.text}</a></li>)}</ul></header>
+    <section><h2>Summary</h2><p>{summary}</p></section>
+    <section><h2>Core skills</h2><ul class="cv-skills">{skills.map((s) => <li>{s}</li>)}</ul></section>
+    <section><h2>Professional experience</h2><div>{jobs.map((j) => <div class="cv-job"><h3>{j.role}</h3><p class="cv-at"><span>{j.where}</span> <span>{j.when}</span></p><ul>{j.did.map((d) => <li>{d}</li>)}</ul></div>)}</div></section>
+    <section><h2>Tools</h2><div>{kit.map(([k, v]) => <p><b>{k}:</b> {v}</p>)}</div></section>
+    <section><h2>Certification and education</h2><div>{learning.map((l) => <div class="cv-item"><p class="cv-at"><b>{l.name}</b> <span>{l.when}</span></p><p>{l.where}</p>{l.note && <p>{l.note}</p>}</div>)}</div></section>
+    <section><h2>Languages</h2><p>{languages}</p></section>
+  </article>
+</Base>
