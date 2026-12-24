@@ -31,10 +31,20 @@ if (move) {
   seen(words, (e, i) => { e.style.setProperty('--d', `${i * 80}ms`); e.classList.add('on'); setTimeout(() => e.classList.remove('rise', 'on'), 1400 + i * 80); }, { rootMargin: '0px 0px -7% 0px' });
 }
 
-// The opening stays where it is while the next section slides over it.
-const pins = all('.pin');
+// The opening stays where it is while the next section slides over it, but only where all of it fits on the screen at once.
+// Anywhere else (phones, short windows) it scrolls away like any other section, so nothing in it is covered before it is seen.
+const pins = all('.pin'), dock = document.querySelector<HTMLElement>('.dock');
+let low = innerHeight, across = innerWidth; // the lowest the window has been: phone browsers grow it as their own bars hide
 const wide = matchMedia('(min-width: 1000px) and (min-height: 720px)');
-const measure = () => pins.forEach((p) => p.offsetHeight && p.style.setProperty('--pin', `${Math.min(bar.offsetHeight, innerHeight - p.offsetHeight)}px`));
+const measure = () => {
+  if (across !== innerWidth || matchMedia('(pointer: fine)').matches) { across = innerWidth; low = innerHeight; } else low = Math.min(low, innerHeight);
+  pins.forEach((p) => {
+    if (!p.offsetHeight) return;
+    p.style.setProperty('--pin', `${bar.offsetHeight}px`);
+    p.classList.toggle('held', move && p.offsetHeight + bar.offsetHeight + (dock?.offsetHeight ?? 0) <= low + 2);
+  });
+};
+addEventListener('resize', measure);
 new ResizeObserver(measure).observe(root); pins.forEach((p) => new ResizeObserver(measure).observe(p)); measure();
 
 let last = scrollY, under = false, queued = false;
