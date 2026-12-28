@@ -17,7 +17,7 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 .dotted{display:flex;align-items:center;gap:10px}.dotted::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot)}.go-dot::before{background:#2F9E5B}
 .dash{display:block;width:64px;height:1px;background:var(--mute);margin:24px 0}
 .row{display:flex;flex-wrap:wrap;gap:12px}
-.chip{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#fff;flex:none;margin-left:-6px}.btn .chip+*{margin:0}.by{display:flex;align-items:center;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 22px;border-radius:8px;background:var(--plum);border:1px solid var(--plum);color:#fff;font-weight:500;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .25s,color .25s}
+.chip{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#fff;flex:none;margin-left:-6px}.wide-chip{width:54px}.btn .chip+*{margin:0}.by{display:flex;align-items:center;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 22px;border-radius:8px;background:var(--plum);border:1px solid var(--plum);color:#fff;font-weight:500;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .25s,color .25s}
 .btn:hover{background:#642A59}.btn .icon{width:18px;transition:transform .25s}.icon{overflow:hidden}.btn:hover .icon path,.go:hover .icon path{animation:fly .45s}.btn:active{transform:scale(.98)}
 .line{background:transparent;color:var(--ink);border-color:#C79CB0}.line:hover{background:var(--card)}
 .go{display:inline-flex;align-items:center;gap:10px;font:400 16px/1.4 var(--serif);color:var(--ink);text-decoration:none;padding-block:8px}.go .icon{width:18px;transition:transform .25s}
@@ -188,3 +188,4 @@ footer{background:var(--plum);color:#EBD7E3;border-radius:clamp(28px,4vw,56px) c
 .reach li a{column-gap:14px;grid-template-columns:34px 1fr auto;row-gap:0;padding:14px 0}.reach li a>:first-child{grid-row:1/3}.reach li a>span{font-size:14px}.reach li a>b{grid-column:2;font-weight:400}.reach li a>.icon:last-child{grid-area:1/3/3/4}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:440px){.chat-go .wide-chip{display:none}}@media (max-width:374px){.dock .wide-chip{display:none}}

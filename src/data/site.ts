@@ -1,5 +1,5 @@
 export const links = {
-  book: 'https://www.picktime.com/preciousmichaelva',
+  book: 'https://cal.com/precious-michael',
   whatsapp: 'https://wa.me/2348140889175',
   whatsappText: '0814 088 9175',
   email: 'preciousmic1234@gmail.com',

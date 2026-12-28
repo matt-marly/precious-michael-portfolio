@@ -64,7 +64,7 @@ const address = Astro.site && !missing ? new URL(here, Astro.site).href : undefi
       <li><a href={links.whatsapp}><span class="disc"><Mark name="WhatsApp" size={34} /></span>WhatsApp</a></li>
       <li><a href={links.linkedin}><span class="disc"><Mark name="LinkedIn" size={30} /></span>LinkedIn</a></li>
       <li><a href={links.mailto}><span class="disc"><Mark name="Gmail" size={24} /></span>Email</a></li>
-      <li><a href={links.book}><span class="disc"><Mark name="PickTime" size={34} /></span>Book a call</a></li>
+      <li><a href={links.book}><span class="disc"><Mark name="Cal.com" size={11} /></span>Book a call</a></li>
     </ul>
     <nav class="more" aria-label="All pages">{nav.map((n) => <a href={n.href}>{n.label}</a>)}<a href={cv} download>Download CV</a></nav>
     <div class="end"><p><b>© Precious Michael</b>, executive virtual assistant</p><p>Kaduna, Nigeria</p><p>Monday to Saturday, 9am to 6pm WAT</p><p><a href={links.mailto}>{links.email}</a></p><p><a href="#top">Back to top</a></p></div>
